@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Privacy: the invite is in the part of the URL after "#" (the fragment). Browsers never send the fragment to a
+     server, so this site (GitHub Pages) never receives the iCloud share link. The script below runs only in the
+     visitor's browser, loads nothing, and sends nothing. It opens the link only if it is https, the host is exactly
+     www.icloud.com and the path starts with /share/, so this page can't be used as an open redirect.
+     With Juno installed, iOS opens the app directly from this URL (universal link, see /.well-known/apple-app-site-association). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'sha256-Ss2stY46QNVcUmTavyst8Dg6AHmGIMGLQ4IuFVHXZDg='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>You're invited to a chat on Juno</title><link rel="stylesheet" href="/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="/">Juno</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></header>
+<main id="main">
+<h1>You're invited to a chat on Juno</h1>
+<p>Juno is a group chat with a planner in it. Your friend invited you to theirs.</p>
+<p><a class="button" href="https://apps.apple.com/app/id6847380358">Get Juno</a></p>
+<div id="open" hidden>
+<p>Already have Juno? Open your invite.</p>
+<p><button class="button secondary" id="go" type="button">I have Juno. Open the invite</button></p>
+</div>
+<p id="broken" role="alert" hidden><strong>This invite link looks broken.</strong> Ask your friend to send it again. Need help? See <a href="/support.html">Support</a>.</p>
+<noscript><p class="note">This page needs JavaScript to open your invite. Install Juno, then tap the invite link in your message again.</p></noscript>
+<h2>How it works</h2>
+<ol>
+<li>Get Juno from the App Store. It's free.</li>
+<li>Sign in to iCloud on your iPhone. Chats are shared through iCloud.</li>
+<li>Tap the invite link in your message again, or tap the button above.</li>
+</ol>
+<p class="note">Only people your friend invited can join. This page never sees your invite link. <a href="/privacy.html">Read how it works</a>.</p>
+</main>
+<footer><p>© 2026 Syed Javaid. Juno is built on the OpenChat framework. Apple Intelligence, iPhone, iCloud and App Store are trademarks of Apple Inc. Juno isn't made or endorsed by Apple.</p></footer>
+<script>
+(function () {
+  var box = document.getElementById("open");
+  var broken = document.getElementById("broken");
+  var raw = location.hash.slice(1);
+  if (!raw) { return; }            // no invite in the link: just show Get Juno
+  var url = null;
+  try {
+    url = new URL(decodeURIComponent(raw));
+    // Open-redirect guard: only an iCloud share link may be opened from here.
+    if (url.protocol !== "https:" || url.hostname !== "www.icloud.com" || url.port !== "" ||
+        url.username !== "" || url.password !== "" || url.pathname.indexOf("/share/") !== 0) { url = null; }
+  } catch (e) { url = null; }
+  if (!url) { broken.hidden = false; return; }
+  box.hidden = false;
+  document.getElementById("go").addEventListener("click", function () { location.assign(url.href); });
+})();
+</script></body></html>

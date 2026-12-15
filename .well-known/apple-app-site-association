@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4ZF738PQ93.com.syedjavaid.openchat",
+          "4ZF738PQ93.com.syedjavaid.openchat.demo"
+        ],
+        "components": [
+          { "/": "/juno/join/*", "comment": "Invite landing page. The iCloud share link is in the fragment." }
+        ]
+      }
+    ]
+  }
+}

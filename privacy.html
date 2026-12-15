@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="How Juno by OpenChat handles your data: iCloud sync of shared chats, what stays on your iPhone, and how to delete.">
+<title>Privacy policy · Juno by OpenChat</title><link rel="stylesheet" href="/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="/">Juno</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></header>
+<main id="main">
+<h1>Privacy policy</h1>
+<p><strong>Juno by OpenChat</strong> for iPhone · <strong>Developer:</strong> Syed Javaid · <strong>Effective:</strong> December 15, 2026</p>
+<p>The short version: <strong>we don't run a server and we can't read your chats.</strong> There's no account with us, no analytics, no ads and no tracking. Chats you never share stay on your iPhone. Chats you share with friends sync through Apple's iCloud, which is why this page explains iCloud in detail.</p>
+<h2>What stays on your iPhone</h2>
+<p>If you never invite anyone, all of this stays on your iPhone and goes nowhere:</p>
+<ul>
+<li>Your chats and everything in them: messages, photos, videos, voice notes, files, links and locations.</li>
+<li>Each chat's board: expenses, payments, polls, approvals, checklists, itinerary, decisions and summaries.</li>
+<li>What Juno remembers: shared notes and your private notes.</li>
+<li>Your display name and settings.</li>
+</ul>
+<p>Some things stay on your iPhone <strong>even in a shared chat</strong>. They never sync:</p>
+<ul>
+<li>Private notes and private memory.</li>
+<li>Private Juno turns ("Ask privately", the lock in the composer): your question, Juno's work and its answer. Messages only you can see are never uploaded.</li>
+<li>Your permission choices and the log of each time Juno read your own data (the log shows what and when, never the data).</li>
+<li>Your notification settings, quiet hours and nudge history.</li>
+<li>Your calendar-sync settings and the list of events the app added to your calendar.</li>
+<li>The master list of your payment handles in Settings. Only a copy you switch on for one chat is shared with that chat (see "Payment handles and bank details").</li>
+<li>The 30-day undo copy of facts you forgot.</li>
+</ul>
+<h2>Shared chats and iCloud</h2>
+<p>When you invite people to a chat, that chat is stored in iCloud. Here is exactly how.</p>
+<ul>
+<li><strong>Where it lives.</strong> The chat is saved in the iCloud of the person who created it, in this app's own iCloud container (CloudKit). Everyone else you invite gets access through an iCloud share. Each person's iPhone also keeps its own copy.</li>
+<li><strong>Who can join.</strong> Only the people the creator invites. The share isn't public: it has no public access, and a person has to be added by the creator before they can accept (<a href="https://developer.apple.com/documentation/cloudkit/ckshare">Apple: CKShare</a>).</li>
+<li><strong>Whose storage.</strong> What anyone in the chat adds, including photos and files, is stored in the creator's iCloud and uses the creator's iCloud storage.</li>
+<li><strong>No server of ours.</strong> Your iPhone talks to iCloud directly. We don't operate any server that receives chats, and we have no access to anyone's iCloud data.</li>
+<li><strong>Apple's terms apply.</strong> iCloud is run by Apple. Your use of it is covered by the <a href="https://www.apple.com/legal/internet-services/icloud/">iCloud terms</a> and <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Sharing needs an iCloud account. Signed out of iCloud, you can still use the app, and nothing is uploaded.</li>
+</ul>
+<h3>What is written to iCloud</h3>
+<p>For a shared chat: messages and the files and photos in them, reactions, edits and unsends; the board (expenses, payments, plan items, polls, approvals, events, RSVPs, checklists, itinerary, decisions, receipts, notes and facts the group shares); Juno's replies and cards that the group sees; the list of members with their names; read receipts; and a change log of who changed what on the shared board. Facts, decisions and notes in that change log record only that one was added, edited or forgotten, never the words.</p>
+<h3>How it is encrypted, and what we can and can't see</h3>
+<p>The content of every record the app writes is put into a CloudKit <strong>encrypted field</strong> (<code>encryptedValues</code>). Apple documents it this way: "CloudKit encrypts the fields' values on-device before saving them to iCloud, and decrypts the values only after fetching them from the server. When you enable Advanced Data Protection, the encryption keys are available exclusively to the record's owner and, if the user shares the record, that share's participants" (<a href="https://developer.apple.com/documentation/cloudkit/ckrecord/encryptedvalues">CKRecord.encryptedValues</a>). Photos and files are saved as CloudKit assets, which Apple says are encrypted by default (same page).</p>
+<p>What that means for you:</p>
+<ul>
+<li><strong>We, the developer, can't read it.</strong> We run no server, and chats live in people's own iCloud, not in a database we can browse.</li>
+<li><strong>Apple's side depends on your iCloud settings.</strong> With Advanced Data Protection on, Apple says the keys are available only to the owner and the people in the share. We have not found an Apple statement about who holds the keys when it is off, so please assume Apple's standard iCloud terms apply. See <a href="https://support.apple.com/en-us/102651">Advanced Data Protection for iCloud</a>.</li>
+<li><strong>Some details are not in the encrypted field.</strong> These are visible to iCloud: the kind and ID of each record, when it changed, the iCloud accounts in the share, and <strong>the chat's title</strong>, which is also the name shown on the invite.</li>
+<li><strong>Everyone in the chat can read the chat.</strong> Encryption keeps outsiders out. It doesn't hide anything from people you invited.</li>
+</ul>
+<h3>Invites</h3>
+<ul>
+<li>You pick people with Apple's contact picker. The app doesn't get access to your whole address book. It receives only the people you pick, with the emails and numbers on their cards.</li>
+<li>To add them to the chat's share, the app asks iCloud (through Apple's CloudKit) whether an iCloud account exists for each email or number. That lookup goes to Apple, not to us.</li>
+<li>The invite message goes through Apple's Messages composer. You read it and tap Send yourself. We don't learn whether you sent it.</li>
+<li>An invite link points to a page on this site, <code>https://javaids33.github.io/juno/join/</code>, with the iCloud share link after a <code>#</code>. A browser never sends the part after <code>#</code> to a website, so our site doesn't receive it. The page only runs a few lines of code in your own browser to open the invite.</li>
+</ul>
+<h3>Payment handles and bank details</h3>
+<p>Juno never moves, holds or processes money. "I paid" and "Got it" are records between friends. To make paying easy, you can add a Venmo, PayPal.Me, Cash App, Zelle phone or email, or other pay link, and optionally a bank account number (IBAN) in Settings.</p>
+<ul>
+<li>They start out private on your iPhone. The model that runs Juno never sees them.</li>
+<li>When you switch one on <strong>for a chat</strong>, a copy is put into your member record in that chat. That record syncs to iCloud with the rest of the chat, in an encrypted field, like everything else.</li>
+<li><strong>Plainly:</strong> in the app, only people who owe you see your pay buttons and your IBAN (the IBAN is used only to draw a bank-transfer QR on their Pay screen). But because the copy is in the member record, <strong>everyone in that chat's iCloud share can technically read it</strong>. Only switch one on in chats where you are happy for everyone to have it.</li>
+<li>Switching it off, removing it, leaving the chat or being removed deletes the copy from the member record. Anyone who already saw it may still have it on their iPhone.</li>
+<li>We receive no payment data. Sending money happens in the payment app you tap, under its own terms.</li>
+</ul>
+<h2>Juno, the assistant</h2>
+<ul>
+<li><strong>Where it runs.</strong> Juno uses Apple Intelligence through Apple's Foundation Models framework. In this version it runs on the model on your iPhone. When you @mention Juno in a shared chat, your iPhone does the thinking, and the result is saved to the chat like any other message.</li>
+<li><strong>Private Cloud Compute.</strong> This version doesn't send requests to Apple's Private Cloud Compute. If a future version does, answers will say "Private Cloud Compute", we'll update this page first, and Apple's description will apply: your data is used only to answer your request and isn't stored (<a href="https://security.apple.com/blog/private-cloud-compute/">Apple: Private Cloud Compute</a>).</li>
+<li><strong>It tells you what it used.</strong> Every answer says what Juno used and where it ran, for example "ran on this iPhone".</li>
+<li><strong>Your own data stays yours.</strong> Juno shows results from your calendar, location or contacts only to you, until you tap Share.</li>
+</ul>
+<h2>When the app connects to the internet</h2>
+<p>Apart from iCloud (above), the app uses the network only for these things, and only when you use them:</p>
+<ul>
+<li><strong>Reading a link.</strong> When you ask Juno about a link, your iPhone downloads that web page directly from its website to read its title and price. The website sees an ordinary request from your iPhone, including your IP address.</li>
+<li><strong>Places.</strong> Searches for nearby places use Apple Maps, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+<li><strong>Speech.</strong> Talking to Juno is turned into text on your iPhone. The app refuses to use an online speech service. If your language isn't supported on the device, voice input says so.</li>
+<li><strong>Tool servers you add (optional).</strong> In Agent settings you can add an MCP tool server run by someone else. None is set up for you. Juno asks you every time before it sends anything to one, and the card shows what will be sent. What you send is then handled under that server's own privacy policy, not ours.</li>
+<li><strong>Push.</strong> iCloud uses Apple's push service to tell your iPhone a shared chat changed. Notifications you see are made on your iPhone from chats you can already see, not by a server of ours.</li>
+</ul>
+<h2>Your iPhone's data, only with your permission</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">What</th><th scope="col">When</th><th scope="col">What the app does with it</th></tr></thead><tbody>
+<tr><td>Calendar</td><td>when you ask Juno to find a time, or turn on the chat calendar</td><td>reads only free and busy times, never titles, places or guests; adds events you approve</td></tr>
+<tr><td>Reminders</td><td>when you tap "Add my to-dos to Reminders"</td><td>adds your to-dos</td></tr>
+<tr><td>Microphone and speech recognition</td><td>voice notes and talking to Juno</td><td>records only while you record; recognition happens on your iPhone</td></tr>
+<tr><td>Camera</td><td>when you take a photo or video to send</td><td></td></tr>
+<tr><td>Location</td><td>when you tap Share My Location</td><td>one time; shown in the chat</td></tr>
+<tr><td>Photos, contacts, files</td><td>when you pick them</td><td>Apple's pickers give the app only what you choose. Location data is removed from photos before they're added to a chat</td></tr>
+</tbody></table></div>
+<p>You can change any of these in iPhone Settings, and per chat in Chat info › Data &amp; privacy.</p>
+<h2>Notifications</h2>
+<p>Notifications are created on your iPhone. The app never notifies you about your own messages, messages only you can see, muted chats, or people you blocked. Nudges (like "you haven't answered this poll") come from rules on data you can already see, are limited to two a day, and respect quiet hours. Widgets and the Lock Screen Live Activity use a small file kept on your iPhone, and hide names and amounts when your iPhone is locked unless you change that in Settings.</p>
+<h2>No analytics, ads or tracking</h2>
+<p>There are no analytics, no advertising, no crash-reporting services and no third-party code that sends data. The app does not track you across other companies' apps or websites. This website sets no cookies and uses no analytics or external scripts. It is hosted by GitHub Pages, and GitHub may keep ordinary server logs (for example, your IP address) under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</p>
+<h2>Leaving a chat, deleting data, and what stays behind</h2>
+<p>Because shared chats live in iCloud, deleting on your iPhone and deleting in iCloud are not the same thing. Here is what really happens.</p>
+<ul>
+<li><strong>Unsend a message.</strong> Its text, files and anything made from it are removed from the chat.</li>
+<li><strong>Leave a chat (not the creator).</strong> In Chat info, tap Leave chat, or delete the chat. Your iPhone tells the chat you left, and removes your access to the chat's iCloud share. The chat is removed from your iPhone. Your earlier messages stay in the chat for everyone else, and stay in the creator's iCloud. Any copy of your payment handles in your member record is removed.</li>
+<li><strong>End or delete a chat you created.</strong> Deleting it ends it for everyone: the chat is removed from your iCloud and stops updating on everyone's iPhone. <strong>Everyone keeps the copy they already have</strong> on their own iPhone. We can't remove those copies.</li>
+<li><strong>Remove someone.</strong> The creator's iPhone takes them off the iCloud share the next time it syncs. Anything they already saw may remain on their iPhone.</li>
+<li><strong>"Delete all my data on this iPhone"</strong> (Settings). This deletes every chat on this iPhone with its files, private notes, permissions and log, your blocked list and your name. <strong>It does not delete anything in iCloud.</strong> Chats you created stay in your iCloud and keep running for the people in them. Chats you joined stay in the creator's iCloud, and the others still have them. So <strong>leave or end each shared chat first</strong> (Chat info), then delete all data.</li>
+<li><strong>Deleting the app</strong> removes what is on your iPhone. It doesn't remove anything from iCloud.</li>
+<li><strong>Asking us to delete.</strong> We have no copy of your data and no access to your iCloud, so there is nothing for us to delete. The steps above are how you do it. Your iPhone's own backups (iCloud Backup or a computer) are controlled by you and Apple, not by us.</li>
+</ul>
+<h2>Safety</h2>
+<p>Every message can be reported (press and hold, then Report). The app prepares a message with the report for you to review and send yourself. Nothing is sent by the app on its own. You can also block people: their messages are hidden on your iPhone, in every chat.</p>
+<h2>Children</h2>
+<p>Juno isn't directed at children under 13, and we don't knowingly collect anyone's personal information, at any age. People can message each other in Juno only after the creator of a chat invites them: there is no public search, no way to find strangers, and no public chats. Messages can be reported and people can be blocked, as described above.</p>
+<h2>Changes</h2>
+<p>If a future version changes any of this, we'll update this page and the App Store privacy details before that version is released, and change the date above.</p>
+<h2>Contact</h2>
+<p>Questions or concerns: open an issue at <a href="https://github.com/javaids33/javaids33.github.io/issues">github.com/javaids33/javaids33.github.io/issues</a>. Issues there are public, so please don't put private chat contents or personal details in one. We don't use email for support.</p>
+</main>
+<footer><p>© 2026 Syed Javaid. Juno is built on the OpenChat framework. Apple Intelligence, iPhone, iCloud and App Store are trademarks of Apple Inc. Juno isn't made or endorsed by Apple.</p></footer></body></html>
